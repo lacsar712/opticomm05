@@ -20,5 +20,8 @@ func (b *NonceBook) CheckAndRemember(token string) bool {
 	if _, ok := b.seen[token]; ok {
 		return false
 	}
+	// Remember the token at first acceptance so a replay of the same
+	// token is rejected on the next call.
+	b.seen[token] = struct{}{}
 	return true
 }
